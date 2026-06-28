@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance & Medical Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='body.css') }}">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            color:white;
+        }
+        input,textarea{
+            padding:10px;
+            margin:5px;
+            border-radius:6px;
+            border:none;
+            width:250px;
+        }
+        button{
+            padding:10px 18px;
+            margin:6px;
+            border:none;
+            border-radius:6px;
+            background:#27ae60;
+            color:white;
+            cursor:pointer;
+            font-weight:bold;
+        }
+        .box{
+            background:rgba(255,255,255,0.1);
+            padding:20px;
+            border-radius:12px;
+            width:70%;
+            margin:auto;
+            margin-top:20px;
+        }
+        canvas{
+            background:white;
+            border-radius:10px;
+            padding:10px;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Smart Attendance & Medical Analysis System</h2>
+
+<!-- MODE SELECT -->
+<div id="modePage" class="box">
+    <h3>Select Mode</h3>
+    <button onclick="openStudent()">Student Panel</button>
+    <button onclick="openLecturer()">Lecturer Panel</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;" class="box">
+
+    <h3 id="modeTitle"></h3>
+
+    <input type="text" id="studentInput" placeholder="Enter Student ID">
+    <button onclick="searchStudent()">Search</button>
+
+    <h3 id="statusText"></h3>
+
+    <!-- Attendance Graph -->
+    <canvas id="attendanceChart" width="400" height="200"></canvas>
+
+    <div id="reasonShow"></div>
+    <div id="fileShow"></div>
+
+    <!-- STUDENT UPLOAD -->
+    <div id="studentUpload">
+        <h4>Upload Medical Reason</h4>
+        <textarea id="reasonBox" placeholder="Enter reason"></textarea><br>
+        <input type="file" id="medicalFile"><br>
+        <button onclick="saveReason()">Submit Request</button>
+    </div>
+
+    <!-- LECTURER ACTION -->
+    <div id="lecturerActions" style="display:none;">
+        <h4>Lecturer Actions</h4>
+        <button onclick="acceptMedical()">Approve</button>
+        <button onclick="rejectMedical()">Reject</button>
+    </div>
+
+    <br>
+    <button onclick="location.reload()">⬅ Back</button>
+
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+function openStudent(){
+    document.getElementById("modePage").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    document.getElementById("modeTitle").innerHTML="Student Panel";
+    document.getElementById("studentUpload").style.display="block";
+    document.getElementById("lecturerActions").style.display="none";
+}
+
+function openLecturer(){
+    let pass = prompt("Enter Lecturer Password");
+    if(pass==="admin123"){
+        document.getElementById("modePage").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+        document.getElementById("modeTitle").innerHTML="Lecturer Panel";
+        document.getElementById("studentUpload").style.display="none";
+        document.getElementById("lecturerActions").style.display="block";
+    }else{
+        alert("Wrong Password");
+    }
+}
+</script>
+
+</body>
+</html>

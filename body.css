@@ -1,0 +1,153 @@
+/* Google font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#333;
+    text-align:center;
+}
+
+/* top heading */
+h2{
+    color:#ffffff;
+    margin-top:25px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* glass dashboard */
+.container{
+    width:70%;
+    margin:auto;
+    margin-top:40px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    box-shadow:0px 10px 40px rgba(0,0,0,0.4);
+    color:white;
+}
+
+/* search input */
+input{
+    padding:14px;
+    width:280px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+    background:rgba(255,255,255,0.9);
+}
+
+/* textarea */
+textarea{
+    width:60%;
+    border-radius:10px;
+    padding:12px;
+    border:none;
+    font-size:14px;
+}
+
+/* all buttons */
+button{
+    padding:12px 20px;
+    margin:8px;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* student mode */
+button[onclick="openStudent()"]{
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+}
+
+/* lecturer mode */
+button[onclick="openLecturer()"]{
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+}
+
+/* search */
+button[onclick="searchStudent()"]{
+    background:linear-gradient(45deg,#00b09b,#96c93d);
+    color:white;
+}
+
+/* upload */
+button[onclick="saveReason()"]{
+    background:linear-gradient(45deg,#f7971e,#ffd200);
+    color:black;
+}
+
+/* accept */
+#acceptBtn{
+    background:linear-gradient(45deg,#56ab2f,#a8e063);
+    color:black;
+}
+
+/* reject */
+#rejectBtn{
+    background:linear-gradient(45deg,#cb2d3e,#ef473a);
+    color:white;
+}
+
+/* hover */
+button:hover{
+    transform:scale(1.07);
+}
+
+/* chart box */
+canvas{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    margin-top:25px;
+}
+
+/* file preview */
+#filePreview{
+    margin-top:15px;
+    border-radius:10px;
+}
+/* FIRST PAGE MODE BUTTONS FIX */
+#modePage button{
+    padding:16px 28px;
+    font-size:18px;
+    font-weight:600;
+    border:none;
+    border-radius:12px;
+    margin:15px;
+    cursor:pointer;
+    color:white;
+    letter-spacing:1px;
+}
+
+/* student button */
+#modePage button:first-child{
+    background:linear-gradient(45deg,#ff7e5f,#feb47b);
+}
+
+/* lecturer button */
+#modePage button:last-child{
+    background:linear-gradient(45deg,#43cea2,#185a9d);
+}
+
+/* hover */
+#modePage button:hover{
+    transform:scale(1.08);
+    box-shadow:0px 5px 20px rgba(0,0,0,0.4);
+}
+/* select mode title color fix */
+#modePage h3{
+    color:#ffffff;          /* white color */
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:1px;
+}
